@@ -1,0 +1,31 @@
+<div class="navbar navbar-dark bg-dark">
+<h2 class="text-white">Contact Management</h2>
+<button class="btn btn-success" routerLink="/create"> + ADD </button>
+</div>
+
+<div class="container">
+   <table class="table my-5 shadow">
+      <thead>
+        <tr>
+            <td>SI.No</td>
+            <td>Name</td>
+            <td>Email</td>
+            <td>Phone No</td>
+        </tr>
+      </thead>
+      <tbody>
+        @for (data of contactData; track $index;let i =$index) {
+        <tr>
+        <td>{{i+1}}</td>
+        <td>{{data.firstName}}</td>
+        <td>{{data. email}}</td>
+        <td>{{data.phoneNumber}}</td>
+        <td> <button class="btn btn-primary" (click)="findContactById(data._id)">Edit</button></td>
+        <td> <button class="btn btn-danger" (click)=" deleteContact(data._id)">Delete</button></td>
+
+      </tr>
+        }
+
+      </tbody>
+   </table>
+</div>
